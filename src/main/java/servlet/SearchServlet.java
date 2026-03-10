@@ -11,26 +11,20 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/search")
 public class SearchServlet extends HttpServlet {
-
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
+	// search system 
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        request.getRequestDispatcher("/search.jsp").forward(request, response);
-    }
-
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
-            throws ServletException, IOException {
-
-        request.setCharacterEncoding("UTF-8");
         String keyword = request.getParameter("keyword");
+        if (keyword == null) {
+            keyword = "";
+        }
 
         try {
             StudentDAO dao = new StudentDAO();
             request.setAttribute("keyword", keyword);
-            request.setAttribute("students", dao.findByName(keyword));
+            request.setAttribute("list", dao.searchByName(keyword));
             request.getRequestDispatcher("/search.jsp").forward(request, response);
-
         } catch (Exception e) {
             throw new ServletException(e);
         }

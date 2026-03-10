@@ -11,15 +11,19 @@ import bean.Course;
 
 public class CourseDAO {
 
+	
+	// database connection
     private String url = "jdbc:h2:tcp://localhost/~/exam";
     private String user = "sa";
     private String pass = "";
 
+    // check database connection 
     private Connection getConnection() throws Exception {
         Class.forName("org.h2.Driver");
         return DriverManager.getConnection(url, user, pass);
     }
 
+    // course list from database
     public List<Course> findAll() throws Exception {
 
         List<Course> list = new ArrayList<>();

@@ -11,17 +11,14 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/list")
 public class ListServlet extends HttpServlet {
-
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
+//show list page
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
         try {
             StudentDAO dao = new StudentDAO();
-            request.setAttribute("students", dao.findAll());
-            request.getRequestDispatcher("/list.jsp")
-                   .forward(request, response);
-
+            request.setAttribute("list", dao.findAll());
+            request.getRequestDispatcher("/list.jsp").forward(request, response);
         } catch (Exception e) {
             throw new ServletException(e);
         }

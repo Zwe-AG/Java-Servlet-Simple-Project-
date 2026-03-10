@@ -1,45 +1,43 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
-  <link rel="stylesheet" href="css/style.css">
-  <title>学生一覧</title>
+<meta charset="UTF-8">
+<title>Student List</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="container">
+<div class="container">
+    <h2>Student List</h2>
 
-    <header class="header">
-      <h1>学生一覧</h1>
-      <a class="btn-secondary" href="menu">メニューへ</a>
-    </header>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>名前</th>
-            <th>コース名</th>
-          </tr>
-        </thead>
-        <tbody>
-          <c:forEach var="s" items="${students}">
-            <tr>
-              <td>${s.id}</td>
-              <td>${s.name}</td>
-              <td>${s.courseName}</td>
-            </tr>
-          </c:forEach>
-        </tbody>
-      </table>
+    <div class="top-actions">
+        <a class="btn-link" href="menu">Menu</a>
+        <a class="btn-link" href="create">Create Student</a>
     </div>
 
-    <br>
-    <a class="btn" href="add">＋ 追加</a>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
 
-  </div>
+        <c:forEach var="s" items="${list}">
+            <tr>
+                <td>${s.id}</td>
+                <td>${s.name}</td>
+                <td>${s.email}</td>
+                <td>${s.courseName}</td>
+                <td>
+                    <a class="action-link edit" href="edit?id=${s.id}">Edit</a>
+                    <a class="action-link delete" href="delete?id=${s.id}" onclick="return confirm('Delete this student?');">Delete</a>
+                </td>
+            </tr>
+        </c:forEach>
+    </table>
+</div>
 </body>
 </html>

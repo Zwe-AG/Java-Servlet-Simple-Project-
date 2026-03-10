@@ -10,6 +10,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/menu")
 public class MenuServlet extends HttpServlet {
+	// redirect jsp file
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         request.getRequestDispatcher("/menu.jsp").forward(request, response);
